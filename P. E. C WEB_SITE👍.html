@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P.E.C | Paviyankan Education Company</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            /* Premium iOS Fluid Design System */
+            --primary: #1c1c1e;
+            --primary-light: #2c2c2e;
+            --accent: #007AFF; /* Apple Blue */
+            --accent-gradient: linear-gradient(135deg, #007AFF, #5AC8FA);
+            --premium-gold: #FFD60A; /* Apple Gold */
+            --bg-main: #f2f2f7; 
+            --text-main: #1c1c1e;
+            --text-muted: #8e8e93;
+            --card-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+            --premium-shadow: 0 20px 50px rgba(0, 122, 255, 0.15);
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-image: url('https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1920&q=80');
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Pure iOS Glassmorphism Card Style */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(30px) saturate(200%);
+            -webkit-backdrop-filter: blur(30px) saturate(200%);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: 24px;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+        }
+        
+        .glass-panel:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        /* --- Global Animations --- */
+        .animate-fade-in {
+            animation: fadeIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        
+        .animate-slide-up {
+            animation: slideUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Navigation Bar --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 4%;
+            position: fixed;
+            width: 92%;
+            left: 4%;
+            top: 20px;
+            z-index: 1000;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(20px) saturate(190%);
+            -webkit-backdrop-filter: blur(20px) saturate(190%);
+            border: 0.5px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.04);
+            transition: var(--transition);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            letter-spacing: -0.04em;
+        }
+
+        .logo span { color: var(--accent); }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 8px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            padding: 8px 16px;
+            border-radius: 12px;
+        }
+
+        .nav-links a:hover {
+            background: rgba(0, 122, 255, 0.08);
+            color: var(--accent);
+        }
+
+        /* Language Switch Controller */
+        .lang-switcher {
+            display: flex;
+            background: rgba(0, 0, 0, 0.06);
+            padding: 3px;
+            border-radius: 12px;
+            border: 0.5px solid rgba(0, 0, 0, 0.04);
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: none;
+            padding: 6px 14px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            border-radius: 9px;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--text-muted);
+        }
+
+        .lang-btn.active {
+            background: white;
+            color: var(--accent);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .hamburger span {
+            width: 24px;
+            height: 2.5px;
+            background-color: var(--primary);
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 150px 4% 60px 4%;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            padding: 60px 40px;
+            border-radius: 36px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.3rem, 5.5vw, 4.2rem);
+            line-height: 1.1;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 24px;
+            letter-spacing: -0.04em;
+        }
+
+        .hero-ai-img {
+            width: 100%;
+            max-width: 650px;
+            height: auto;
+            border-radius: 24px;
+            margin: 30px auto;
+            box-shadow: var(--premium-shadow);
+            border: 4px solid rgba(255,255,255,0.7);
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .hero-ai-img:hover {
+            transform: scale(1.01) rotate(0.5deg);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: #3a3a3c;
+            margin-bottom: 40px;
+            font-weight: 500;
+            letter-spacing: -0.01em;
+        }
+
+        .btn-group {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 16px 32px;
+            border-radius: 16px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--accent-gradient);
+            color: white;
+            box-shadow: 0 8px 24px rgba(0, 122, 255, 0.25);
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.03);
+            box-shadow: 0 12px 30px rgba(0, 122, 255, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.85);
+            color: var(--primary);
+            border: 1px solid rgba(0,0,0,0.06);
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            transform: scale(1.03);
+        }
+
+        /* --- Metrics Banner --- */
+        .metrics-banner {
+            margin: 0 4% 60px 4%;
+            padding: 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            border-radius: 28px;
+        }
+
+        .metric-item {
+            text-align: center;
+            border-right: 1px solid rgba(0,0,0,0.06);
+            transition: var(--transition);
+        }
+        
+        .metric-item:hover {
+            transform: scale(1.05);
+        }
+
+        .metric-item:last-child { border: none; }
+        .metric-item h2 { font-size: 2.6rem; color: var(--accent); margin-bottom: 6px; font-weight: 800; letter-spacing: -0.03em; }
+        .metric-item p { font-size: 1rem; color: var(--text-main); font-weight: 600; }
+
+        /* --- Sections Core Structural Layout --- */
+        .section { padding: 90px 4%; }
+        .section-glass { margin: 40px 4%; padding: 70px 5%; border-radius: 36px; }
+
+        .section-header { text-align: center; max-width: 700px; margin: 0 auto 60px auto; }
+        .section-header h2 { font-size: 2.6rem; color: var(--primary); font-weight: 800; letter-spacing: -0.04em; }
+        .section-header p { color: #48484a; font-size: 1.1rem; margin-top: 12px; font-weight: 500; }
+
+        .tag {
+            background: rgba(0, 122, 255, 0.08);
+            color: var(--accent);
+            padding: 6px 16px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 18px;
+            display: inline-block;
+        }
+
+        /* --- Premium Class & Exam Programs Grid --- */
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .course-card {
+            background: rgba(255, 255, 255, 0.55);
+            backdrop-filter: blur(20px);
+            border-radius: 28px;
+            border: 1px solid rgba(255,255,255,0.7);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+        }
+
+        .course-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.12);
+            background: rgba(255, 255, 255, 0.85);
+        }
+
+        .course-img-wrapper { 
+            width: 100%; 
+            height: 220px; 
+            overflow: hidden; 
+            position: relative;
+        }
+        
+        .course-card-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--primary);
+            color: white;
+            padding: 6px 14px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .course-img-wrapper img { width: 100%; height: 100%; object-fit: cover; transition: var(--transition); }
+        .course-card:hover .course-img-wrapper img { transform: scale(1.08); }
+
+        .course-card-content { padding: 35px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+        .course-card h3 { margin-bottom: 12px; font-size: 1.5rem; color: var(--primary); font-weight: 700; letter-spacing: -0.02em; }
+        .course-card p { color: #3a3a3c; font-size: 1rem; margin-bottom: 20px; font-weight: 400; }
+        
+        .course-features-list {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+        
+        .course-features-list li {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #1c1c1e;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+        
+        .course-features-list li i { color: #34C759; }
+
+        /* --- About Section Layout --- */
+        .about-container {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            flex-wrap: wrap;
+        }
+
+        .about-image { flex: 1; min-width: 320px; }
+        .about-image img {
+            width: 100%;
+            border-radius: 28px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.08);
+            border: 4px solid white;
+        }
+
+        .about-text { flex: 1.2; min-width: 320px; }
+        .about-text h2 { font-size: 2.8rem; line-height: 1.2; margin-bottom: 24px; color: var(--primary); letter-spacing: -0.04em; }
+        .about-text p { color: #232326; margin-bottom: 20px; font-size: 1.1rem; font-weight: 400; }
+
+        /* --- Premium Vault Student Portal (Dark iOS Glassmorphism) --- */
+        .portal-section { 
+            background: rgba(28, 28, 30, 0.82); 
+            backdrop-filter: blur(35px) saturate(170%);
+            -webkit-backdrop-filter: blur(35px) saturate(170%);
+            color: white; 
+            border-radius: 40px; 
+            padding: 70px 5%; 
+            margin: 40px 4%; 
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 40px 80px rgba(0,0,0,0.25);
+        }
+        
+        .portal-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 60px; align-items: center; }
+        
+        .form-container { 
+            background: rgba(255, 255, 255, 0.06); 
+            padding: 45px; 
+            border-radius: 28px; 
+            border: 1px solid rgba(255, 255, 255, 0.08); 
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .form-group { margin-bottom: 22px; text-align: left; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.9rem; color: #f2f2f7; opacity: 0.9; }
+        
+        .form-group input, .form-group select { 
+            width: 100%; 
+            padding: 16px 20px; 
+            border-radius: 14px; 
+            border: 1px solid rgba(255, 255, 255, 0.12); 
+            background: rgba(0, 0, 0, 0.3); 
+            color: white; 
+            font-size: 1rem; 
+            outline: none; 
+            transition: var(--transition); 
+            -webkit-appearance: none;
+        }
+        
+        .form-group input:focus, .form-group select:focus { 
+            border-color: var(--accent); 
+            background: rgba(0, 0, 0, 0.5);
+            box-shadow: 0 0 0 4px rgba(0, 122, 255, 0.2);
+        }
+        
+        .form-group select option { background: #1c1c1e; color: white; }
+        
+        .locked-content-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; width: 100%; }
+        
+        .locked-card { 
+            background: rgba(255, 255, 255, 0.06); 
+            padding: 35px 25px; 
+            border-radius: 24px; 
+            text-align: center; 
+            border: 1px solid rgba(255, 255, 255, 0.08); 
+            transition: var(--transition); 
+        }
+        
+        .locked-card:hover {
+            background: rgba(255, 255, 255, 0.12);
+            transform: translateY(-5px);
+        }
+        
+        .locked-card h4 { font-size: 1.2rem; font-weight: 700; color: white; margin-top: 15px; }
+        
+        .download-btn { 
+            background: var(--accent-gradient); 
+            color: white; 
+            padding: 12px 24px; 
+            border-radius: 14px; 
+            font-weight: 700; 
+            font-size: 0.9rem;
+            text-decoration: none; 
+            display: inline-flex; 
+            align-items: center;
+            gap: 8px;
+            margin-top: 20px; 
+            box-shadow: 0 4px 15px rgba(0,122,255,0.2);
+            transition: var(--transition);
+        }
+        
+        .download-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(0,122,255,0.4);
+        }
+
+        /* --- Call to Action (CTA) --- */
+        .cta-section {
+            background: rgba(255,255,255,0.6);
+            backdrop-filter: blur(30px);
+            padding: 90px 4%;
+            text-align: center;
+            border-radius: 36px;
+            margin: 60px 4%;
+            border: 1px solid rgba(255,255,255,0.7);
+        }
+        .cta-section h2 { font-size: 2.8rem; margin-bottom: 15px; color: var(--primary); font-weight: 800; letter-spacing: -0.04em; }
+        .cta-section p { font-size: 1.2rem; max-width: 650px; margin: 0 auto 35px auto; color: #1c1c1e; font-weight: 500; }
+
+        /* --- Floating Action Button (WhatsApp) --- */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 35px;
+            right: 35px;
+            background: #34C759; /* Apple Smooth Green */
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 32px;
+            box-shadow: 0 12px 36px rgba(52, 199, 89, 0.4);
+            z-index: 1001;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+        
+        .whatsapp-float:hover { 
+            transform: scale(1.1) rotate(8deg); 
+            box-shadow: 0 16px 40px rgba(52, 199, 89, 0.55);
+        }
+
+        footer {
+            padding: 45px 4%;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            font-weight: 500;
+            background: rgba(255,255,255,0.75);
+            backdrop-filter: blur(20px);
+            border-top: 0.5px solid rgba(0,0,0,0.05);
+        }
+
+        /* --- High Fidelity Responsive Rules --- */
+        @media (max-width: 1024px) {
+            .portal-grid { grid-template-columns: 1fr; gap: 50px; }
+            #portalContextBlock { text-align: center !important; order: -1; }
+            #portalContextBlock div { margin: 0 auto; }
+        }
+
+        @media (max-width: 768px) {
+            nav { top: 12px; width: 94%; left: 3%; padding: 12px 18px; }
+            .hamburger { display: flex; }
+            
+            .nav-links { 
+                position: absolute;
+                top: 75px;
+                right: 0;
+                width: 100%;
+                background: rgba(255, 255, 255, 0.96);
+                backdrop-filter: blur(30px);
+                border-radius: 20px;
+                flex-direction: column;
+                padding: 25px;
+                gap: 15px;
+                box-shadow: var(--card-shadow);
+                border: 1px solid rgba(0,0,0,0.05);
+                opacity: 0;
+                visibility: hidden;
+                transform: translateY(-15px);
+                transition: var(--transition);
+            }
+
+            .nav-links.active { opacity: 1; visibility: visible; transform: translateY(0); }
+            
+            .hero { padding-top: 140px; }
+            .hero h1 { font-size: 2.4rem; }
+            .about-container { flex-direction: column; text-align: center; gap: 35px; }
+            .portal-section { padding: 45px 20px; margin: 20px 3%; }
+            .form-container { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- --- Premium Sticky Navigation Header --- -->
+    <nav id="navbar" class="animate-fade-in">
+        <a href="#" class="logo">P.E.<span>C</span></a>
+        <div class="nav-container">
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" id="lnk-home">Home</a></li>
+                <li><a href="#programs" id="lnk-programs">Programs</a></li>
+                <li><a href="#about" id="lnk-about">About</a></li>
+                <li><a href="#portal" id="lnk-portal">Student Portal</a></li>
+                <li><a href="#contact" id="lnk-contact">Contact</a></li>
+            </ul>
+            
+ <!-- Dual Language Architecture Switch -->
+            <div class="lang-switcher">
+                <button class="lang-btn active" onclick="switchLanguage('en')" id="btn-en">EN</button>
+                <button class="lang-btn" onclick="switchLanguage('ta')" id="btn-ta">தமிழ்</button>
+            </div>
+
+            <div class="hamburger" id="hamburgerMenu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- --- Hero Core Presentation Area --- -->
+    <section class="hero" id="home">
+        <div class="hero-content glass-panel animate-slide-up">
+            <span class="tag" id="hero-tag">Premium Educational Ecosystem</span>
+            
+            <h1 id="hero-title">Paviyankan Education Company</h1>
+            
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80" alt="Premium iOS Smart Learning" class="hero-ai-img">
+            
+            <p id="hero-desc">High-tier structural logic transformation engineered exclusively for Grade 10 & 11 students. Master national syllabi, break down past papers, and conquer live exams flawlessly.</p>
+            
+            <div class="btn-group">
+                <a href="#programs" class="btn btn-primary" id="hero-btn1">Explore Syllabi & Papers <i class="fas fa-chevron-right"></i></a>
+                <a href="#portal" class="btn btn-secondary" id="hero-btn2">Access Exam Vault <i class="fas fa-lock"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- Live Smart Analytics Banner --- -->
+    <div class="metrics-banner glass-panel" style="max-width:1200px; margin: 0 auto 60px auto;">
+        <div class="metric-item">
+            <h2>98.6%</h2>
+            <p id="m1">A & B Top Pass Rate</p>
+        </div>
+        <div class="metric-item">
+            <h2 id="studentCountDisplay">Loading...</h2>
+            <p id="m2">Active Digital Scholars</p>
+        </div>
+        <div class="metric-item">
+            <h2 id="m3-val">Weekly</h2>
+            <p id="m3">Mock Exam Systems</p>
+        </div>
+    </div>
+
+    <!-- --- Master Grade 10 & 11 Core Matrix Section --- -->
+    <section class="section" id="programs">
+        <div class="section-header">
+            <span class="tag" id="prog-tag">Core Syllabus Architecture</span>
+            <h2 id="prog-title">Grade 10 & 11 Targeted Units</h2>
+            <p id="prog-desc">Comprehensive class structures, standard past papers tracking, and real-time smart evaluations designed to attract peak results.</p>
+        </div>
+        
+        <div class="course-grid">
+            <!-- Program Block 1 -->
+            <div class="course-card">
+                <div class="course-img-wrapper">
+                    <span class="course-card-badge">Grade 10 / 11</span>
+                    <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=600&q=80" alt="Advanced O/L ICT Suite">
+                </div>
+                <div class="course-card-content">
+                    <div>
+                        <h3 id="c1-title">Advanced O/L ICT Suite</h3>
+                        <p id="c1-desc">Complete thematic units breaking open structural coding parameters, algorithmic layout charts, and full logic gate theories.</p>
+                        <ul class="course-features-list">
+                            <li><i class="fas fa-check-circle"></i> <span id="c1-f1">Full Syllabus Mapping</span></li>
+                            <li><i class="fas fa-check-circle"></i> <span id="c1-f2">10+ Years Past Papers Analysis</span></li>
+                            <li><i class="fas fa-check-circle"></i> <span id="c1-f3">Weekly Interactive Class Tests</span></li>
+                        </ul>
+                    </div>
+                    <a href="#portal" class="btn btn-primary" style="padding:12px; font-size:0.9rem; justify-content:center; border-radius:12px;" id="c1-btn">Enroll & Practice</a>
+                </div>
+            </div>
+
+            <!-- Program Block 2 -->
+            <div class="course-card">
+                <div class="course-img-wrapper">
+                    <span class="course-card-badge">Grade 10 / 11</span>
+                    <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=600&q=80" alt="Mathematics Core Matrix">
+                </div>
+                <div class="course-card-content">
+                    <div>
+                        <h3 id="c2-title">Pure Mathematics Foundation</h3>
+                        <p id="c2-desc">Systematic tactical workflows transforming abstract algebra, computational geometry matrices, and complex trigonometry configurations.</p>
+                        <ul class="course-features-list">
+                            <li><i class="fas fa-check-circle"></i> <span id="c2-f1">Rigorous Concept Breakdowns</span></li>
+                            <li><i class="fas fa-check-circle"></i> <span id="c2-f2">Step-by-Step Paper Evaluation</span></li>
+                            <li><i class="fas fa-check-circle"></i> <span id="c2-f3">Real-time Speed Testing</span></li>
+                        </ul>
+                    </div>
+                    <a href="#portal" class="btn btn-primary" style="padding:12px; font-size:0.9rem; justify-content:center; border-radius:12px;" id="c2-btn">Enroll & Practice</a>
+                </div>
+            </div>
+
+            <!-- Program Block 3 -->
+            <div class="course-card">
+                <div class="course-img-wrapper">
+                    <span class="course-card-badge">O/L Focus</span>
+                    <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=600&q=80" alt="Live Mock Examinations">
+                </div>
+                <div class="course-card-content">
+                    <div>
+                        <h3 id="c3-title">National Mock Simulations</h3>
+                        <p id="c3-desc">Time-restricted targeted mock exams closely mirroring premium national O/L test designs to maximize speed and elimination of error.</p>
+                        <ul class="course-features-list">
+                            <li><i class="fas fa-check-circle"></i> <span id="c3-f1">Automated Score Insights</span></li>
+                            <li><i class="fas fa-check-circle"></i> <span id="c3-f2">Rank Profile Leaderboards</span></li>
+                            <li><i class="fas fa-check-circle"></i> <span id="c3-f3">Correction & Strategy Sessions</span></li>
+                        </ul>
+                    </div>
+                    <a href="#portal" class="btn btn-primary" style="padding:12px; font-size:0.9rem; justify-content:center; border-radius:12px;" id="c3-btn">Take Exam Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- Director Profile Context Section --- -->
+    <section class="section glass-panel section-glass" id="about">
+        <div class="about-container">
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80" alt="Premium Mentorship Environment">
+            </div>
+            <div class="about-text">
+                <span class="tag" id="abt-tag">Chief Executive Mentor</span>
+                <h2 id="abt-title">Meet Paviyankan</h2>
+                <p id="abt-p1">Operating from the premium educational nexus of <strong>Visuvamadu</strong>, I architected Paviyankan Education Company to systematically strip away obsolete rote memory routines in favor of tactical mathematical and logic comprehension.</p>
+                <p id="abt-p2">As an elite <strong>Advanced Level Combined Mathematics</strong> specialist, my localized learning pipelines translate complex academic schemas straight into actionable performance metrics for Grade 10 & 11 students.</p>
+            </div>
+        </div>
+    </section>
+
+<!-- --- Cloud Secured Resource Vault (Dynamic State Integration) --- -->
+    <section class="section" id="portal">
+        <div class="portal-section">
+            <div class="portal-grid" id="portalViewContainer">
+                
+                <div class="form-container" id="authFormBlock">
+                    <h3 style="margin-bottom: 25px; color: white; font-size: 1.4rem;" id="port-form-title"><i class="fas fa-fingerprint" style="color: var(--accent);"></i> Secure Student Registration</h3>
+                    <form id="studentRegistrationForm">
+                        <div class="form-group">
+                            <label id="lbl-name">Full Name</label>
+                            <input type="text" id="stuName" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label id="lbl-grade">Target Tier / Grade</label>
+                            <select id="stuGrade" required>
+                                <option value="" id="opt-default">Select Target Class Grade</option>
+                                <option value="Grade 10" id="opt-g10">Grade 10 Syllabus & Exam Tier</option>
+                                <option value="Grade 11" id="opt-g11">Grade 11 National O/L Tier</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label id="lbl-email">Email Address</label>
+                            <input type="email" id="stuEmail" placeholder="student@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label id="lbl-loc">Location</label>
+                            <input type="text" id="stuLocation" placeholder="e.g. Visuvamadu" required>
+                        </div>
+                        <div class="form-group">
+                            <label id="lbl-phone">WhatsApp Contact Number</label>
+                            <input type="tel" id="stuPhone" placeholder="e.g. +94778710179" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%; border-radius: 14px; justify-content: center; padding: 16px;" id="port-form-btn">Unlock Syllabi & Past Papers</button>
+                    </form>
+                </div>
+
+                <div id="portalContextBlock" style="text-align: left;">
+                    <h2 style="color: white; margin-bottom: 20px; font-size: 2.4rem; letter-spacing: -0.03em;" id="portalTitle">Syllabus & Past Paper Vault <i class="fas fa-lock"></i></h2>
+                    <p style="opacity: 0.85; margin-bottom: 30px; font-size: 1.1rem;" id="portalDesc">Instant access to certified Grade 10 & 11 Term Notes, complete Past Paper archives with step-by-step solutions, and immediate access to Scheduled Online Exams. Fill in the parameters to unlock.</p>
+                    <div style="font-size: 4.5rem; color: rgba(255, 255, 255, 0.08);" id="portalIcon">
+                        <i class="fab fa-apple"></i>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- --- Action Trigger Call Segment --- -->
+    <section class="cta-section" id="contact">
+        <h2 id="cta-title">Secure Your Absolute Top Tier Result</h2>
+        <p id="cta-desc">Join the most premium digital education workflow localized in Visuvamadu. Realize clarity, dominate past papers, and secure your future.</p>
+        <a href="https://wa.me/94778710179?text=Hello%20Paviyankan,%20I'm%20highly%20interested%20in%20enrolling%20for%20the%20Grade%2010/11%20ICT%20and%20Mathematics%20Premium%20Classes." class="btn" style="background: #34C759; color: white;">
+            <i class="fab fa-whatsapp" style="font-size: 1.4rem;"></i> <span id="cta-btn">Connect via WhatsApp Live Concierge</span>
+        </a>
+    </section>
+
+    <!-- --- Floating Interaction Node --- -->
+    <a href="https://wa.me/94778710179" class="whatsapp-float">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <footer>
+        <p id="foot-text">&copy; 2026 Paviyankan Education Company (P.E.C). iOS Inspired Premium Framework. All rights reserved.</p>
+    </footer>
+
+    <!-- --- Core Script Engine Architecture --- -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-app.js";
+        import { getDatabase, ref, push, onValue } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-database.js";
+
+        // Immutable Infrastructure Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyD8VghGLo1SVUyojWH4JGfqIuPnL7dNIxo",
+            authDomain: "ai-management-system-6a3df.firebaseapp.com",
+            databaseURL: "https://ai-management-system-6a3df-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "ai-management-system-6a3df",
+            storageBucket: "ai-management-system-6a3df.firebasestorage.app",
+            messagingSenderId: "455180046223",
+            appId: "1:455180046223:web:5a423c7fc350fb583e05fa",
+            measurementId: "G-GGW7DZQGKD"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+
+        // Persistent Authentication Logic Verification
+        window.addEventListener('DOMContentLoaded', () => {
+            if(localStorage.getItem('pec_authenticated_user')) {
+                renderUnlockedVault(JSON.parse(localStorage.getItem('pec_authenticated_user')));
+            }
+        });
+
+        // Sync Metric Data Stream Nodes
+        const studentCountElement = document.getElementById('studentCountDisplay');
+        if(studentCountElement) {
+            const studentsRef = ref(db, 'students');
+            onValue(studentsRef, (snapshot) => {
+                if(snapshot.exists()) {
+                    const studentData = snapshot.val();
+                    const totalStudents = Object.keys(studentData).length; 
+                    studentCountElement.innerText = (totalStudents + 140) + "+"; 
+                } else {
+                    studentCountElement.innerText = "140+"; 
+                }
+            });
+        }
+
+        // Submissions Interception Flow
+        const registrationForm = document.getElementById('studentRegistrationForm');
+        if(registrationForm) {
+            registrationForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const studentPayload = {
+                    name: document.getElementById('stuName').value,
+                    grade: document.getElementById('stuGrade').value,
+                    email: document.getElementById('stuEmail').value,
+                    livingPlace: document.getElementById('stuLocation').value,
+                    phone: document.getElementById('stuPhone').value,
+                    registeredAt: new Date().toISOString()
+                };
+
+                try {
+                    await push(ref(db, 'students'), studentPayload);
+                    localStorage.setItem('pec_authenticated_user', JSON.stringify(studentPayload));
+                    renderUnlockedVault(studentPayload);
+                } catch(error) {
+                    alert("Database latency encountered. Please retry processing.");
+                    console.error(error);
+                }
+            });
+        }
+    </script>
+
+    <!-- --- Localization Data Switch Engine & Mobile UI Interactions --- -->
+    <script>
+        // High Performance Localization Dictionary
+        const dictionary = {
+            en: {
+                "lnk-home": "Home", "lnk-programs": "Programs", "lnk-about": "About", "lnk-portal": "Student Portal", "lnk-contact": "Contact",
+                "hero-tag": "Premium Educational Ecosystem",
+                "hero-title": "Paviyankan Education Company",
+                "hero-desc": "High-tier structural logic transformation engineered exclusively for Grade 10 & 11 students. Master national syllabi, break down past papers, and conquer live exams flawlessly.",
+                "hero-btn1": "Explore Syllabi & Papers", "hero-btn2": "Access Exam Vault",
+                "m1": "A & B Top Pass Rate", "m2": "Active Digital Scholars", "m3-val": "Weekly", "m3": "Mock Exam Systems",
+                "prog-tag": "Core Syllabus Architecture", "prog-title": "Grade 10 & 11 Targeted Units",
+                "prog-desc": "Comprehensive class structures, standard past papers tracking, and real-time smart evaluations designed to attract peak results.",
+                "c1-title": "Advanced O/L ICT Suite", "c1-desc": "Complete thematic units breaking open structural coding parameters, algorithmic layout charts, and full logic gate theories.",
+                "c1-f1": "Full Syllabus Mapping", "c1-f2": "10+ Years Past Papers Analysis", "c1-f3": "Weekly Interactive Class Tests", "c1-btn": "Enroll & Practice",
+                "c2-title": "Pure Mathematics Foundation", "c2-desc": "Systematic tactical workflows transforming abstract algebra, computational geometry matrices, and complex trigonometry configurations.",
+                "c2-f1": "Rigorous Concept Breakdowns", "c2-f2": "Step-by-Step Paper Evaluation", "c2-f3": "Real-time Speed Testing", "c2-btn": "Enroll & Practice",
+                "c3-title": "National Mock Simulations", "c3-desc": "Time-restricted targeted mock exams closely mirroring premium national O/L test designs to maximize speed and elimination of error.",
+                "c3-f1": "Automated Score Insights", "c3-f2": "Rank Profile Leaderboards", "c3-f3": "Correction & Strategy Sessions", "c3-btn": "Take Exam Now",
+                "abt-tag": "Chief Executive Mentor", "abt-title": "Meet Paviyankan",
+                "abt-p1": "Operating from the premium educational nexus of Visuvamadu, I architected Paviyankan Education Company to systematically strip away obsolete rote memory routines in favor of tactical mathematical and logic comprehension.",
+                "abt-p2": "As an elite Advanced Level Combined Mathematics specialist, my localized learning pipelines translate complex academic schemas straight into actionable performance metrics for Grade 10 & 11 students.",
+                "portalTitle": "Syllabus & Past Paper Vault ", "portalDesc": "Instant access to certified Grade 10 & 11 Term Notes, complete Past Paper archives with step-by-step solutions, and immediate access to Scheduled Online Exams. Fill in the parameters to unlock.",
+                "port-form-title": "Secure Student Registration", "lbl-name": "Full Name", "lbl-grade": "Target Tier / Grade", "opt-default": "Select Target Class Grade",
+                "opt-g10": "Grade 10 Syllabus & Exam Tier", "opt-g11": "Grade 11 National O/L Tier", "lbl-email": "Email Address", "lbl-loc": "Location", "lbl-phone": "WhatsApp Contact Number", "port-form-btn": "Unlock Syllabi & Past Papers",
+                "cta-title": "Secure Your Absolute Top Tier Result", "cta-desc": "Join the most premium digital education workflow localized in Visuvamadu. Realize clarity, dominate past papers, and secure your future.",
+                "cta-btn": "Connect via WhatsApp Live Concierge", "foot-text": "© 2026 Paviyankan Education Company (P.E.C). iOS Inspired Premium Framework. All rights reserved."
+            },
+            ta: {
+                "lnk-home": "முகப்பு", "lnk-programs": "வகுப்புகள்", "lnk-about": "எம்மைப் பற்றி", "lnk-portal": "மாணவர் தளம்", "lnk-contact": "தொடர்புகள்",
+                "hero-tag": "பிரீமியம் கல்வி நெறிமுறை",
+                "hero-title": "பவியங்கன் கல்வி நிறுவனம்",
+                "hero-desc": "தரம் 10 & 11 மாணவர்களுக்காக பிரத்யேகமாக வடிவமைக்கப்பட்ட உயர் கட்டமைப்பு தர்க்க பயிற்சி. தேசிய பாடத்திட்டம், கடந்த கால வினாத்தாள்கள் மற்றும் நேரடி தேர்வுகளை மிக எளிதாக வெல்லுங்கள்.",
+                "hero-btn1": "பாடத்திட்டம் & வினாத்தாள்கள்", "hero-btn2": "தேர்வு பெட்டகத்தை அணுகுக",
+                "m1": "A & B சிறந்த தேர்ச்சி விகிதம்", "m2": "செயலில் உள்ள மாணவர்கள்", "m3-val": "வாரம் தோறும்", "m3": "மாதிரி தேர்வு முறைகள்",
+                "prog-tag": "முக்கிய பாடத்திட்ட வடிவமைப்பு", "prog-title": "தரம் 10 & 11 பிரத்யேக அலகுகள்",
+                "prog-desc": "மாணவர்களின் சிறந்த முடிவுகளை ஈர்க்கும் வகையில் வடிவமைக்கப்பட்ட விரிவான வகுப்புகள், கடந்த கால வினாத்தாள் பகுப்பாய்வு மற்றும் நிகழ்நேர தேர்வுகள்.",
+                "c1-title": "Advanced O/L ICT Suite", "c1-desc": "கட்டமைப்பு குறியீட்டு அளவுருக்கள், அல்காரிதம் வரைபடங்கள் மற்றும் தர்க்க வாயில் கோட்பாடுகளை உள்ளடக்கிய முழுமையான பாடப்பரப்பு.",
+                "c1-f1": "முழுமையான பாடத்திட்ட வரைபடம்", "c1-f2": "10+ வருட கடந்த கால வினாத்தாள் பகுப்பாய்வு", "c1-f3": "வாராந்திர ஊடாடும் வகுப்பு தேர்வுகள்", "c1-btn": "பதிவுசெய்து பயிற்சி செய்க",
+                "c2-title": "Pure Mathematics Foundation", "c2-desc": "இயற்கணிதம், வடிவியல் மற்றும் சிக்கலான முக்கோணவியல் கட்டமைப்புகளை எளிய தர்க்க வடிவில் மாற்றும் முறையான வகுப்புகள்.",
+                "c2-f1": "தெளிவான கோட்பாட்டு விளக்கங்கள்", "c2-f2": "படி படியாக வினாத்தாள் தீர்க்கும் முறை", "c2-f3": "நிகழ்நேர வேகப் பரீட்சை பயிற்சிகள்", "c2-btn": "பதிவுசெய்து பயிற்சி செய்க",
+                "c3-title": "தேசிய மாதிரி உருவகப்படுத்துதல்", "c3-desc": "தேசிய O/L தேர்வு வடிவங்களை ஒத்த, நேரக் கட்டுப்பாட்டுடன் கூடிய மாதிரி தேர்வுகள் மூலம் வேகத்தை அதிகரித்து தவறுகளைக் குறைத்தல்.",
+                "c3-f1": "தானியங்கி மதிப்பெண் விபரங்கள்", "c3-f2": "மாணவர் தரவரிசைப் பட்டியல்", "c3-f3": "திருத்தங்கள் மற்றும் மூலோபாய அமர்வுகள்", "c3-btn": "இப்போதே தேர்வு எழுதுக",
+                "abt-tag": "தலைமை நிர்வாக வழிகாட்டி", "abt-title": "பவியங்கனைப் பற்றி",
+                "abt-p1": "விசுவமடுவின் முதன்மையான கல்வி மையத்திலிருந்து இயங்கும் நான், மனப்பாடம் செய்யும் வழக்கற்ற முறைகளை மாற்றி, தர்க்கரீதியான கணிதம் மற்றும் தகவல் தொழில்நுட்ப புரிதலை ஏற்படுத்த பவியங்கன் கல்வி நிறுவனத்தை உருவாக்கினேன்.",
+                "abt-p2": "ஒரு சிறந்த உயர்தர (A/L) Combined Mathematics நிபுணராக, எனது உள்ளூர்மயமாக்கப்பட்ட கற்றல் வழிமுறைகள் தரம் 10 & 11 மாணவர்களின் கல்வித் திறனை நேரடியாக சிறந்த முடிவுகளாக மாற்றுகின்றன.",
+                "portalTitle": "பாடத்திட்டம் & வினாத்தாள் பெட்டகம் ", "portalDesc": "சான்றளிக்கப்பட்ட தரம் 10 & 11 தவணை குறிப்புகள், தீர்வு வழிகளுடனான கடந்த கால வினாத்தாள்கள் மற்றும் திட்டமிடப்பட்ட ஆன்லைன் தேர்வுகள் ஆகியவற்றை உடனடியாக அணுக, கீழே உள்ள விபரங்களை நிரப்பவும்.",
+                "port-form-title": "பாதுகாப்பான மாணவர் பதிவு", "lbl-name": "முழுப் பெயர்", "lbl-grade": "இலக்கு வகுப்பு / தரம்", "opt-default": "வகுப்பைத் தேர்ந்தெடுக்கவும்",
+                "opt-g10": "தரம் 10 பாடத்திட்டம் & தேர்வு நிலை", "opt-g11": "தரம் 11 தேசிய O/L தேர்வு நிலை", "lbl-email": "மின்னஞ்சல் முகவரி", "lbl-loc": "வசிப்பிடம்", "lbl-phone": "வாட்ஸ்அப் தொடர்பு எண்", "port-form-btn": "பெட்டகத்தை திறந்து அணுகுக",
+                "cta-title": "உங்கள் சிறந்த உயர்தர முடிவை உறுதிப்படுத்துங்கள்", "cta-desc": "விசுவமடுவில் உள்ள மிகச்சிறந்த டிஜிட்டல் கல்விச் சூழலில் இணையுங்கள். தெளிவைப் பெற்று, வினாத்தாள்களை வென்று, உங்கள் எதிர்காலத்தை வளமாக்குங்கள்.",
+                "cta-btn": "வாட்ஸ்அப் நேரடி சேவை மூலம் இணைக", "foot-text": "© 2026 பவியங்கன் கல்வி நிறுவனம் (P.E.C). iOS பாணியிலான பிரீமியம் தளம். அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை."
+            }
+        };
+
+        window.currentLanguage = 'en';
+
+        function switchLanguage(lang) {
+            window.currentLanguage = lang;
+            
+            // Toggle Switch Active UI Styling states
+            document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+            document.getElementById('btn-ta').classList.toggle('active', lang === 'ta');
+            
+            // Execute text updates via dictionary keys
+            for (let key in dictionary[lang]) {
+                const element = document.getElementById(key);
+                if (element) {
+                    // Handle text inside nodes or elements with children icons preserved
+                    if (element.children.length > 0 && element.querySelector('i')) {
+                        const iconHtml = element.querySelector('i').outerHTML;
+                        element.innerHTML = iconHtml + " " + dictionary[lang][key];
+                    } else {
+                        element.innerText = dictionary[lang][key];
+                    }
+                }
+            }
+            
+ // Handle form dropdown select text changes safely
+            document.getElementById('opt-default').text = dictionary[lang]['opt-default'];
+            document.getElementById('opt-g10').text = dictionary[lang]['opt-g10'];
+            document.getElementById('opt-g11').text = dictionary[lang]['opt-g11'];
+        }
+
+        // Render Method Overrides once Authenticated Session Validated
+        function renderUnlockedVault(user) {
+            const container = document.getElementById('portalViewContainer');
+            if(!container) return;
+
+            const localizedTitle = window.currentLanguage === 'ta' ? 'கிளவுட் ஒத்திசைக்கப்பட்டது' : 'Cloud Synchronized';
+            const localizedWelcome = window.currentLanguage === 'ta' ? 'நல்வரவு, ' : 'Welcome back, ';
+            const localizedAccess = window.currentLanguage === 'ta' ? 'அனுமதி வழங்கப்பட்டது' : 'Access Granted';
+            
+            const card1 = window.currentLanguage === 'ta' ? 'O/L ICT கடந்தகால வினாத்தாள்கள்' : 'O/L ICT Past Papers';
+            const card2 = window.currentLanguage === 'ta' ? 'கணித மாதிரி வினாத்தாள்கள்' : 'Math Model Papers';
+            const card3 = window.currentLanguage === 'ta' ? 'நேரடி மாதிரி தேர்வுகள் (Live)' : 'Live Mock Examinations';
+            const downloadTxt = window.currentLanguage === 'ta' ? 'பதிவிறக்கு PDF' : 'Download PDF';
+            const startTxt = window.currentLanguage === 'ta' ? 'தேர்வைத் தொடங்கு' : 'Start Exam';
+
+            container.style.gridTemplateColumns = "1fr";
+            container.innerHTML = `
+                <div style="text-align: left; width: 100%; animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1);">
+                    <div style="display:flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 20px; margin-bottom: 35px; flex-wrap:wrap; gap: 15px;">
+                        <div>
+                            <h3 style="color: var(--accent); font-size: 1.8rem; font-weight:800;"><i class="fas fa-folder-open"></i> ${localizedTitle}</h3>
+                            <p style="font-size:1rem; color:#d1d1d6; margin-top:4px;">${localizedWelcome} <strong>${user.name}</strong> (${user.grade})</p>
+                        </div>
+                        <span class="tag" style="background:#34C759; color:white; margin:0; padding: 8px 18px; border-radius:12px;">${localizedAccess}</span>
+                    </div>
+                    
+                    <div class="locked-content-grid">
+                        <div class="locked-card">
+                            <i class="fas fa-file-pdf" style="font-size: 2.8rem; color: #FF3B30;"></i>
+                            <h4>${card1}</h4>
+                            <a href="#" class="download-btn"><i class="fas fa-cloud-download-alt"></i> ${downloadTxt}</a>
+                        </div>
+                        <div class="locked-card">
+                            <i class="fas fa-square-root-alt" style="font-size: 2.8rem; color: #007AFF;"></i>
+                            <h4>${card2}</h4>
+                            <a href="#" class="download-btn"><i class="fas fa-cloud-download-alt"></i> ${downloadTxt}</a>
+                        </div>
+                        <div class="locked-card">
+                            <i class="fas fa-laptop-code" style="font-size: 2.8rem; color: #FF9500;"></i>
+                            <h4>${card3}</h4>
+                            <a href="#" class="download-btn" style="background:linear-gradient(135deg, #FF9500, #FFCC00);"><i class="fas fa-play-circle"></i> ${startTxt}</a>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Hamburger Control Logic Interception
+        const hamburger = document.getElementById('hamburgerMenu');
+        const navLinks = document.getElementById('navLinks');
+        
+        if(hamburger && navLinks) {
+            hamburger.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+            });
+
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('active');
+                });
+            });
+        }
+    </script>
+</body>
+</html>
